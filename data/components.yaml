@@ -1,0 +1,478 @@
+components:
+  # House bank — 2x LiFePO4 12V 300Ah in parallel
+  - id: BAT-HOUSE-1
+    type: battery
+    name: House battery 1
+    role: house
+    chemistry: LiFePO4
+    nominal_v: 12
+    capacity_ah: 300
+    bms_max_a: 200
+    max_power_w: 2560
+    location: Engine room
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: left
+        role: bidirectional
+      - id: "+"
+        polarity: positive
+        side: right
+        role: bidirectional
+
+  - id: BAT-HOUSE-2
+    type: battery
+    name: House battery 2
+    role: house
+    chemistry: LiFePO4
+    nominal_v: 12
+    capacity_ah: 300
+    bms_max_a: 200
+    max_power_w: 2560
+    location: Engine room
+    notes: "Parallel with BAT-HOUSE-1 — combined 600 Ah house bank; system feed via bat1+ and bat2−"
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: left
+        role: bidirectional
+      - id: "+"
+        polarity: positive
+        side: right
+        role: bidirectional
+
+  - id: BAT-START
+    type: battery
+    name: Starter battery
+    role: start
+    chemistry: lead_acid
+    nominal_v: 12
+    location: Engine room
+    notes: "Specs unknown — monitored via Smart Shunt auxiliary port"
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: left
+        role: bidirectional
+      - id: "+"
+        polarity: positive
+        side: right
+        role: bidirectional
+
+  # Solar — 4 panels (175W each), 2 series strings → MPPT Solar A / B
+  - id: PV-A1
+    type: pv
+    name: Solar panel A1
+    panel_model: "175W 18V Black Mono"
+    power_w: 175
+    nominal_v: 18
+    string_group: A
+    location: Deck
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: "+"
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  - id: PV-A2
+    type: pv
+    name: Solar panel A2
+    panel_model: "175W 18V Black Mono"
+    power_w: 175
+    nominal_v: 18
+    string_group: A
+    location: Deck
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: "+"
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  - id: PV-B1
+    type: pv
+    name: Solar panel B1
+    panel_model: "175W 18V Black Mono"
+    power_w: 175
+    nominal_v: 18
+    string_group: B
+    location: Deck
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: "+"
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  - id: PV-B2
+    type: pv
+    name: Solar panel B2
+    panel_model: "175W 18V Black Mono"
+    power_w: 175
+    nominal_v: 18
+    string_group: B
+    location: Deck
+    terminals:
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: "+"
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  - id: SW-PV-A
+    type: switch
+    name: Switch
+    switch_type: disconnect
+    location: Nav station
+    terminals:
+      - id: in
+        polarity: positive
+        side: top
+        align: center
+        role: input
+      - id: out
+        polarity: positive
+        side: bottom
+        align: center
+        role: output
+
+  - id: SW-PV-B
+    type: switch
+    name: Switch
+    switch_type: disconnect
+    location: Nav station
+    terminals:
+      - id: in
+        polarity: positive
+        side: top
+        align: center
+        role: input
+      - id: out
+        polarity: positive
+        side: bottom
+        align: center
+        role: output
+
+  - id: MPPT-SOL-A
+    type: charger
+    name: MPPT A
+    charger_type: mppt
+    model: "SmartSolar MPPT 100/30"
+    max_a: 30
+    location: Nav station
+    terminals:
+      - id: pv-
+        polarity: negative
+        side: top
+        align: left
+        role: input
+      - id: pv+
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: bat-
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: bat+
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  - id: MPPT-SOL-B
+    type: charger
+    name: MPPT B
+    charger_type: mppt
+    model: "SmartSolar MPPT 100/30"
+    max_a: 30
+    location: Nav station
+    terminals:
+      - id: pv-
+        polarity: negative
+        side: top
+        align: left
+        role: input
+      - id: pv+
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: bat-
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: bat+
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  # Shore power — 230V AC to battery charger only
+  - id: SHORE-IN
+    type: ac_source
+    name: Shore power inlet
+    nominal_v: 230
+    location: Stern
+    terminals:
+      - id: out
+        polarity: neutral
+        side: bottom
+        align: center
+        role: output
+
+  - id: CHG-AC
+    type: charger
+    name: 230V battery charger
+    charger_type: ac_dc
+    max_a: 50
+    location: Engine room
+    terminals:
+      - id: L
+        polarity: neutral
+        side: top
+        align: center
+        role: input
+      - id: bat-
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+      - id: bat+
+        polarity: positive
+        side: bottom
+        align: right
+        role: output
+
+  # Monitoring
+  - id: SHUNT-HOUSE
+    type: monitor
+    name: Victron Smart Shunt
+    model: "SmartShunt"
+    location: Engine room
+    notes: "Four connections only — house bat−, consumption panel−, starter bat+/− via auxiliary"
+    terminals:
+      - id: bat-
+        polarity: negative
+        side: left
+        role: input
+      - id: load-
+        polarity: negative
+        side: right
+        role: output
+      - id: aux+
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: aux-
+        polarity: negative
+        side: top
+        align: left
+        role: input
+
+  # DC distribution
+  - id: BUS-MAIN
+    type: busbar
+    name: Main positive busbar
+    location: Engine room
+    terminals:
+      - id: in
+        polarity: positive
+        side: left
+        role: input
+      - id: out
+        polarity: positive
+        side: right
+        role: output
+
+  - id: BUS-NEG
+    type: busbar
+    name: Common negative busbar
+    location: Engine room
+    terminals:
+      - id: in
+        polarity: negative
+        side: left
+        role: input
+      - id: out
+        polarity: negative
+        side: right
+        role: output
+
+  - id: BUS-SURV
+    type: busbar
+    name: Surveillance positive busbar
+    location: Engine room
+    terminals:
+      - id: in
+        polarity: positive
+        side: left
+        role: input
+      - id: out
+        polarity: positive
+        side: right
+        role: output
+
+  # Switches
+  - id: SW-START
+    type: switch
+    name: Switch Engine
+    switch_type: disconnect
+    location: Engine room
+    terminals:
+      - id: in
+        polarity: positive
+        side: top
+        align: center
+        role: input
+      - id: out
+        polarity: positive
+        side: bottom
+        align: center
+        role: output
+
+  - id: SW-HOUSE-LOAD
+    type: switch
+    name: Switch House
+    switch_type: disconnect
+    location: Engine room
+    terminals:
+      - id: in
+        polarity: positive
+        side: top
+        align: center
+        role: input
+      - id: out
+        polarity: positive
+        side: bottom
+        align: center
+        role: output
+
+  - id: SW-HOUSE-SURV
+    type: switch
+    name: Switch Surveillance
+    switch_type: disconnect
+    location: Engine room
+    terminals:
+      - id: in
+        polarity: positive
+        side: top
+        align: center
+        role: input
+      - id: out
+        polarity: positive
+        side: bottom
+        align: center
+        role: output
+
+  # Loads
+  - id: LOAD-ENGINE
+    type: load
+    name: Engine starter motor
+    max_a: 300
+    location: Engine room
+    terminals:
+      - id: "+"
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+
+  - id: LOAD-PANEL
+    type: load
+    name: Consumption panel
+    max_a: 50
+    location: Various
+    notes: "Lights, electronics, and switched circuits"
+    terminals:
+      - id: "+"
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+
+  - id: LOAD-BILGE
+    type: load
+    name: Bilge pump
+    max_a: 5
+    location: Bilge
+    terminals:
+      - id: "+"
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+
+  - id: LOAD-SERVER
+    type: load
+    name: Raspberry Pi server
+    max_a: 3
+    location: Nav station
+    terminals:
+      - id: "+"
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output
+
+  - id: LOAD-ROUTER
+    type: load
+    name: 4G router
+    max_a: 2
+    location: Nav station
+    terminals:
+      - id: "+"
+        polarity: positive
+        side: top
+        align: right
+        role: input
+      - id: "-"
+        polarity: negative
+        side: bottom
+        align: left
+        role: output

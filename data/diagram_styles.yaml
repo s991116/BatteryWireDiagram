@@ -1,0 +1,29 @@
+# Diagram appearance — used by scripts/generate_diagram.rb
+
+box_sizes:
+  default:
+    width: 150
+    height: 44
+  switch:
+    width: 60
+    height: 44
+  pv:
+    width: 130
+    height: 40
+  busbar:
+    width: 220
+    height: 36
+
+fill_colors:
+  pv: "#B8860B"
+  battery: "#FCE4EC"
+  busbar: "#FFF8E1"
+  switch: "#FAFAFA"
+  load: "#FAFAFA"
+  ac_source: "#FAFAFA"
+  charger:
+    default: "#FAFAFA"
+    mppt: "#1565C0"
+    ac_dc: "#FAFAFA"
+  monitor: "#1565C0"
+  default: "#FAFAFA"

@@ -1,0 +1,400 @@
+wires:
+  # String A — PV-A1 + PV-A2 in series → MPPT Solar A
+  - id: W-001
+    from_id: PV-A1
+    from_terminal: "-"
+    to_id: PV-A2
+    to_terminal: "+"
+    length_m: 0.5
+    gauge_mm2: 4
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+    notes: "Series jumper on deck — string A"
+
+  - id: W-002
+    from_id: PV-A1
+    from_terminal: "+"
+    to_id: SW-PV-A
+    to_terminal: in
+    length_m: 8.0
+    gauge_mm2: 4
+    fuse_id: F-001
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-003
+    from_id: SW-PV-A
+    from_terminal: out
+    to_id: MPPT-SOL-A
+    to_terminal: pv+
+    length_m: 1.0
+    gauge_mm2: 4
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-004
+    from_id: PV-A2
+    from_terminal: "-"
+    to_id: MPPT-SOL-A
+    to_terminal: pv-
+    length_m: 8.5
+    gauge_mm2: 4
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+
+  # String B — PV-B1 + PV-B2 in series → MPPT Solar B
+  - id: W-005
+    from_id: PV-B1
+    from_terminal: "-"
+    to_id: PV-B2
+    to_terminal: "+"
+    length_m: 0.5
+    gauge_mm2: 4
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+    notes: "Series jumper on deck — string B"
+
+  - id: W-006
+    from_id: PV-B1
+    from_terminal: "+"
+    to_id: SW-PV-B
+    to_terminal: in
+    length_m: 8.0
+    gauge_mm2: 4
+    fuse_id: F-002
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-007
+    from_id: SW-PV-B
+    from_terminal: out
+    to_id: MPPT-SOL-B
+    to_terminal: pv+
+    length_m: 1.0
+    gauge_mm2: 4
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-008
+    from_id: PV-B2
+    from_terminal: "-"
+    to_id: MPPT-SOL-B
+    to_terminal: pv-
+    length_m: 8.5
+    gauge_mm2: 4
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+
+  # MPPT outputs → house bank
+  - id: W-009
+    from_id: MPPT-SOL-A
+    from_terminal: bat+
+    to_id: BUS-MAIN
+    to_terminal: in
+    length_m: 2.5
+    gauge_mm2: 6
+    fuse_id: F-003
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-010
+    from_id: MPPT-SOL-A
+    from_terminal: bat-
+    to_id: BUS-NEG
+    to_terminal: in
+    length_m: 2.5
+    gauge_mm2: 6
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-011
+    from_id: MPPT-SOL-B
+    from_terminal: bat+
+    to_id: BUS-MAIN
+    to_terminal: in
+    length_m: 2.5
+    gauge_mm2: 6
+    fuse_id: F-004
+    circuit: pv
+    voltage_domain: 12V
+
+  - id: W-012
+    from_id: MPPT-SOL-B
+    from_terminal: bat-
+    to_id: BUS-NEG
+    to_terminal: in
+    length_m: 2.5
+    gauge_mm2: 6
+    fuse_id: null
+    circuit: pv
+    voltage_domain: 12V
+
+  # House batteries in parallel — jumpers between batteries; bat1+ and bat2− to system
+  - id: W-013
+    from_id: BAT-HOUSE-1
+    from_terminal: "+"
+    to_id: BUS-MAIN
+    to_terminal: in
+    length_m: 0.3
+    gauge_mm2: 35
+    fuse_id: F-005
+    circuit: house_dc
+    voltage_domain: 12V
+
+  - id: W-014
+    from_id: BAT-HOUSE-1
+    from_terminal: "+"
+    to_id: BAT-HOUSE-2
+    to_terminal: "+"
+    length_m: 0.2
+    gauge_mm2: 35
+    fuse_id: null
+    circuit: house_dc
+    voltage_domain: 12V
+    notes: "Parallel jumper — positive"
+
+  - id: W-015
+    from_id: BAT-HOUSE-1
+    from_terminal: "-"
+    to_id: BAT-HOUSE-2
+    to_terminal: "-"
+    length_m: 0.2
+    gauge_mm2: 35
+    fuse_id: null
+    circuit: house_dc
+    voltage_domain: 12V
+    notes: "Parallel jumper — negative"
+
+  - id: W-016
+    from_id: BAT-HOUSE-2
+    from_terminal: "-"
+    to_id: SHUNT-HOUSE
+    to_terminal: bat-
+    length_m: 0.3
+    gauge_mm2: 35
+    fuse_id: null
+    circuit: house_dc
+    voltage_domain: 12V
+
+  # Smart Shunt auxiliary — starter battery monitoring
+  - id: W-018
+    from_id: BAT-START
+    from_terminal: "+"
+    to_id: SHUNT-HOUSE
+    to_terminal: aux+
+    length_m: 1.0
+    gauge_mm2: 1.5
+    fuse_id: F-007
+    circuit: monitoring
+    voltage_domain: 12V
+    notes: "Voltage sense only — Smart Shunt auxiliary port"
+
+  - id: W-019
+    from_id: BAT-START
+    from_terminal: "-"
+    to_id: SHUNT-HOUSE
+    to_terminal: aux-
+    length_m: 1.0
+    gauge_mm2: 1.5
+    fuse_id: null
+    circuit: monitoring
+    voltage_domain: 12V
+
+  # Shore charger → house bank
+  - id: W-020
+    from_id: SHORE-IN
+    from_terminal: out
+    to_id: CHG-AC
+    to_terminal: L
+    length_m: 2.0
+    gauge_mm2: 2.5
+    fuse_id: null
+    circuit: ac_input
+    voltage_domain: 230VAC
+    notes: "Shore power to battery charger only"
+
+  - id: W-021
+    from_id: CHG-AC
+    from_terminal: bat+
+    to_id: BUS-MAIN
+    to_terminal: in
+    length_m: 1.0
+    gauge_mm2: 16
+    fuse_id: F-008
+    circuit: ac_charge
+    voltage_domain: 12V
+
+  - id: W-022
+    from_id: CHG-AC
+    from_terminal: bat-
+    to_id: BUS-NEG
+    to_terminal: in
+    length_m: 1.0
+    gauge_mm2: 16
+    fuse_id: null
+    circuit: ac_charge
+    voltage_domain: 12V
+
+  # Starter battery → engine
+  - id: W-023
+    from_id: BAT-START
+    from_terminal: "+"
+    to_id: SW-START
+    to_terminal: in
+    length_m: 0.3
+    gauge_mm2: 35
+    fuse_id: F-009
+    circuit: start
+    voltage_domain: 12V
+
+  - id: W-024
+    from_id: SW-START
+    from_terminal: out
+    to_id: LOAD-ENGINE
+    to_terminal: "+"
+    length_m: 0.5
+    gauge_mm2: 35
+    fuse_id: null
+    circuit: start
+    voltage_domain: 12V
+
+  - id: W-025
+    from_id: LOAD-ENGINE
+    from_terminal: "-"
+    to_id: BUS-NEG
+    to_terminal: in
+    length_m: 0.5
+    gauge_mm2: 35
+    fuse_id: null
+    circuit: start
+    voltage_domain: 12V
+
+  # House bank → consumption panel
+  - id: W-026
+    from_id: BUS-MAIN
+    from_terminal: out
+    to_id: SW-HOUSE-LOAD
+    to_terminal: in
+    length_m: 0.5
+    gauge_mm2: 16
+    fuse_id: F-010
+    circuit: house_dc
+    voltage_domain: 12V
+
+  - id: W-027
+    from_id: SW-HOUSE-LOAD
+    from_terminal: out
+    to_id: LOAD-PANEL
+    to_terminal: "+"
+    length_m: 3.0
+    gauge_mm2: 16
+    fuse_id: null
+    circuit: house_dc
+    voltage_domain: 12V
+
+  - id: W-028
+    from_id: LOAD-PANEL
+    from_terminal: "-"
+    to_id: SHUNT-HOUSE
+    to_terminal: load-
+    length_m: 3.0
+    gauge_mm2: 16
+    fuse_id: null
+    circuit: house_dc
+    voltage_domain: 12V
+
+  # House bank → surveillance loads
+  - id: W-029
+    from_id: BUS-MAIN
+    from_terminal: out
+    to_id: SW-HOUSE-SURV
+    to_terminal: in
+    length_m: 0.5
+    gauge_mm2: 6
+    fuse_id: F-011
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-030
+    from_id: SW-HOUSE-SURV
+    from_terminal: out
+    to_id: BUS-SURV
+    to_terminal: in
+    length_m: 0.3
+    gauge_mm2: 6
+    fuse_id: null
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-031
+    from_id: BUS-SURV
+    from_terminal: out
+    to_id: LOAD-BILGE
+    to_terminal: "+"
+    length_m: 4.0
+    gauge_mm2: 2.5
+    fuse_id: F-012
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-032
+    from_id: BUS-SURV
+    from_terminal: out
+    to_id: LOAD-SERVER
+    to_terminal: "+"
+    length_m: 2.0
+    gauge_mm2: 1.5
+    fuse_id: F-013
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-033
+    from_id: BUS-SURV
+    from_terminal: out
+    to_id: LOAD-ROUTER
+    to_terminal: "+"
+    length_m: 2.0
+    gauge_mm2: 1.5
+    fuse_id: F-014
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-034
+    from_id: LOAD-BILGE
+    from_terminal: "-"
+    to_id: BUS-NEG
+    to_terminal: out
+    length_m: 4.0
+    gauge_mm2: 2.5
+    fuse_id: null
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-035
+    from_id: LOAD-SERVER
+    from_terminal: "-"
+    to_id: BUS-NEG
+    to_terminal: out
+    length_m: 2.0
+    gauge_mm2: 1.5
+    fuse_id: null
+    circuit: surveillance
+    voltage_domain: 12V
+
+  - id: W-036
+    from_id: LOAD-ROUTER
+    from_terminal: "-"
+    to_id: BUS-NEG
+    to_terminal: out
+    length_m: 2.0
+    gauge_mm2: 1.5
+    fuse_id: null
+    circuit: surveillance
+    voltage_domain: 12V

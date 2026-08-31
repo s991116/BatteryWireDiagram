@@ -1,0 +1,78 @@
+fuses:
+  - id: F-001
+    type: blade
+    rating_a: 15
+    location: "String A positive, before SW-PV-A"
+    protects_wire_id: W-002
+
+  - id: F-002
+    type: blade
+    rating_a: 15
+    location: "String B positive, before SW-PV-B"
+    protects_wire_id: W-006
+
+  - id: F-003
+    type: MIDI
+    rating_a: 40
+    location: "MPPT Solar A bat+ output"
+    protects_wire_id: W-009
+
+  - id: F-004
+    type: MIDI
+    rating_a: 40
+    location: "MPPT Solar B bat+ output"
+    protects_wire_id: W-011
+
+  - id: F-005
+    type: ANL
+    rating_a: 200
+    location: "30 cm from BAT-HOUSE-1 +"
+    protects_wire_id: W-013
+
+  - id: F-007
+    type: blade
+    rating_a: 5
+    location: "Starter battery aux sense line"
+    protects_wire_id: W-018
+
+  - id: F-008
+    type: MIDI
+    rating_a: 60
+    location: "CHG-AC bat+ output"
+    protects_wire_id: W-021
+
+  - id: F-009
+    type: ANL
+    rating_a: 300
+    location: "30 cm from BAT-START +"
+    protects_wire_id: W-023
+
+  - id: F-010
+    type: MIDI
+    rating_a: 80
+    location: "Before SW-HOUSE-LOAD"
+    protects_wire_id: W-026
+
+  - id: F-011
+    type: blade
+    rating_a: 20
+    location: "Before SW-HOUSE-SURV"
+    protects_wire_id: W-029
+
+  - id: F-012
+    type: blade
+    rating_a: 10
+    location: "Bilge pump branch"
+    protects_wire_id: W-031
+
+  - id: F-013
+    type: blade
+    rating_a: 5
+    location: "Raspberry Pi server branch"
+    protects_wire_id: W-032
+
+  - id: F-014
+    type: blade
+    rating_a: 5
+    location: "4G router branch"
+    protects_wire_id: W-033
